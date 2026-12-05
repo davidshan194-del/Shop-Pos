@@ -2,32 +2,21 @@
 <html lang="en">
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spiti Shopkeeper - POS &amp; Inventory Dashboard</title>
-  
-  <!-- PWA Manifest & App Config -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#00f2fe">
-  
-  <!-- Apple Mobile Web App Support for standalone tablet/iPad mode -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Spiti POS">
   <link rel="apple-touch-icon" href="icon.svg">
-
-  <!-- Google Fonts: Outfit (headings) and Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- App Container -->
   <div class="app-container">
-    
-    <!-- Sidebar Navigation -->
     <aside class="sidebar">
       <div class="logo-area">
         <div class="logo-icon">
@@ -35,42 +24,29 @@
         </div>
         <span class="logo-text">Vip<span class="highlight">Späti</span></span>
       </div>
-
       <nav class="nav-menu">
         <a href="#dashboard" class="nav-item" id="tab-btn-dashboard">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
-          </span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg></span>
           <span class="nav-label">Dashboard</span>
         </a>
         <a href="#pos" class="nav-item active" id="tab-btn-pos">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
-          </span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg></span>
           <span class="nav-label">Register / POS</span>
           <span class="badge badge-pos-count" id="cart-badge-count" style="display: none;">0</span>
         </a>
         <a href="#inventory" class="nav-item" id="tab-btn-inventory">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-          </span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></span>
           <span class="nav-label">Inventory</span>
         </a>
         <a href="#transactions" class="nav-item" id="tab-btn-transactions">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-          </span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
           <span class="nav-label">Transactions</span>
         </a>
         <a href="#finance" class="nav-item" id="tab-btn-finance">
-          <span class="nav-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-          </span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></span>
           <span class="nav-label">Finance</span>
         </a>
       </nav>
-
-      <!-- Sidebar Footer / Status -->
       <div class="sidebar-footer">
         <div class="status-indicator-container">
           <div class="pulse-dot"></div>
@@ -78,11 +54,7 @@
         </div>
       </div>
     </aside>
-
-    <!-- Main Content Area -->
     <main class="main-content">
-      
-      <!-- Top header bar -->
       <header class="top-header">
         <div class="header-title-container">
           <h1 id="page-title">Checkout Register</h1>
@@ -99,82 +71,39 @@
           </div>
         </div>
       </header>
-
-      <!-- VIEW: DASHBOARD -->
       <section id="view-dashboard" class="content-view">
-        <!-- Stats Cards Grid -->
         <div class="stats-grid">
           <div class="stat-card glass">
-            <div class="stat-icon revenue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-            </div>
-            <div class="stat-info">
-              <span class="stat-label">Total Revenue Today</span>
-              <h2 class="stat-value" id="stat-revenue">€0.00</h2>
-              <p class="stat-subtext" id="stat-revenue-diff">Ledger records</p>
-            </div>
+            <div class="stat-icon revenue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+            <div class="stat-info"><span class="stat-label">Total Revenue Today</span><h2 class="stat-value" id="stat-revenue">€0.00</h2><p class="stat-subtext" id="stat-revenue-diff">Ledger records</p></div>
           </div>
-          
           <div class="stat-card glass">
-            <div class="stat-icon transactions">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-            </div>
-            <div class="stat-info">
-              <span class="stat-label">Transactions Today</span>
-              <h2 class="stat-value" id="stat-transactions">0</h2>
-              <p class="stat-subtext" id="stat-trans-diff">Checkouts registered</p>
-            </div>
+            <div class="stat-icon transactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
+            <div class="stat-info"><span class="stat-label">Transactions Today</span><h2 class="stat-value" id="stat-transactions">0</h2><p class="stat-subtext" id="stat-trans-diff">Checkouts registered</p></div>
           </div>
-
           <div class="stat-card glass">
-            <div class="stat-icon method-split">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-            </div>
-            <div class="stat-info">
-              <span class="stat-label">Payment Method Split</span>
-              <h2 class="stat-value" id="stat-split">0% Cash / 0% Card</h2>
-              <p class="stat-subtext" id="stat-split-details">Cash: €0.00 | Card: €0.00</p>
-            </div>
+            <div class="stat-icon method-split"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></div>
+            <div class="stat-info"><span class="stat-label">Payment Method Split</span><h2 class="stat-value" id="stat-split">0% Cash / 0% Card</h2><p class="stat-subtext" id="stat-split-details">Cash: €0.00 | Card: €0.00</p></div>
           </div>
-
           <div class="stat-card glass warning-card" id="stat-stock-alert-card" style="cursor: default;">
-            <div class="stat-icon stock-alert">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-            </div>
-            <div class="stat-info">
-              <span class="stat-label">Low Stock Alerts</span>
-              <h2 class="stat-value text-warning" id="stat-low-stock">0</h2>
-              <p class="stat-subtext" id="stat-low-stock-sub">Needs restocking</p>
-            </div>
+            <div class="stat-icon stock-alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
+            <div class="stat-info"><span class="stat-label">Low Stock Alerts</span><h2 class="stat-value text-warning" id="stat-low-stock">0</h2><p class="stat-subtext" id="stat-low-stock-sub">Needs restocking</p></div>
           </div>
         </div>
-
-        <!-- Dashboard Layout Grid -->
         <div class="dashboard-details-grid">
-          
-          <!-- Column 1: Sales Analysis & Visual Charts -->
           <div class="dashboard-panel glass">
-            <div class="panel-header">
-              <h3>Today's Hourly Sales Summary</h3>
-              <p class="text-secondary">Visual distribution of recorded revenue</p>
-            </div>
+            <div class="panel-header"><h3>Today's Hourly Sales Summary</h3><p class="text-secondary">Visual distribution of recorded revenue</p></div>
             <div class="panel-body chart-body">
               <div class="svg-chart-container">
-                <!-- Custom Dynamic SVG Bar Chart -->
                 <svg id="dashboard-svg-chart" viewBox="0 0 500 200" width="100%" height="100%">
-                  <!-- Chart gridlines -->
                   <line x1="40" y1="20" x2="480" y2="20" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"></line>
                   <line x1="40" y1="60" x2="480" y2="60" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"></line>
                   <line x1="40" y1="100" x2="480" y2="100" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"></line>
                   <line x1="40" y1="140" x2="480" y2="140" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"></line>
                   <line x1="40" y1="170" x2="480" y2="170" stroke="rgba(255,255,255,0.2)"></line>
-                  
-                  <!-- Y-Axis labels -->
                   <text x="30" y="24" class="chart-text text-right">Max</text>
                   <text x="30" y="98" class="chart-text text-right">Mid</text>
                   <text x="30" y="174" class="chart-text text-right">0</text>
-                  
-                  <!-- Dynamic bars go here -->
                   <g id="chart-bars-group">
                     <defs>
                       <linearGradient id="barGradient" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -183,55 +112,31 @@
                       </linearGradient>
                     </defs>
                   </g>
-                  
-                  <!-- X-Axis labels -->
                   <g id="chart-x-labels-group" class="chart-text"><text x="63.33333333333333" y="188" text-anchor="middle" class="chart-text">09h</text><text x="99.99999999999999" y="188" text-anchor="middle" class="chart-text">10h</text><text x="136.66666666666666" y="188" text-anchor="middle" class="chart-text">11h</text><text x="173.33333333333334" y="188" text-anchor="middle" class="chart-text">12h</text><text x="210" y="188" text-anchor="middle" class="chart-text">13h</text><text x="246.66666666666666" y="188" text-anchor="middle" class="chart-text">14h</text><text x="283.3333333333333" y="188" text-anchor="middle" class="chart-text">15h</text><text x="319.99999999999994" y="188" text-anchor="middle" class="chart-text">16h</text><text x="356.66666666666663" y="188" text-anchor="middle" class="chart-text">17h</text><text x="393.3333333333333" y="188" text-anchor="middle" class="chart-text">18h</text><text x="429.99999999999994" y="188" text-anchor="middle" class="chart-text">19h</text><text x="466.66666666666663" y="188" text-anchor="middle" class="chart-text">20h</text></g>
                 </svg>
               </div>
             </div>
           </div>
-
-          <!-- Column 2: Products Sold Today -->
           <div class="dashboard-panel glass flex-column">
-            <div class="panel-header">
-              <h3>Products Sold Today</h3>
-              <p class="text-secondary">Aggregated items sold since start of day</p>
-            </div>
+            <div class="panel-header"><h3>Products Sold Today</h3><p class="text-secondary">Aggregated items sold since start of day</p></div>
             <div class="panel-body scrollable flex-grow">
               <div class="table-container minimal">
                 <table class="data-table" id="table-sold-today">
-                  <thead>
-                    <tr>
-                      <th>Product</th>
-                      <th class="text-right">Qty Sold</th>
-                      <th class="text-right">Revenue</th>
-                    </tr>
-                  </thead>
+                  <thead><tr><th>Product</th><th class="text-right">Qty Sold</th><th class="text-right">Revenue</th></tr></thead>
                   <tbody id="sold-today-list">
-                    <tr>
-                      <td colspan="3" class="text-center text-muted py-4">No products sold today. Run checkouts to populate dashboard metrics.</td>
-                    </tr>
+                    <tr><td colspan="3" class="text-center text-muted py-4">No products sold today. Run checkouts to populate dashboard metrics.</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
-
         </div>
       </section>
-
-      <!-- VIEW: REGISTER / POS -->
       <section id="view-pos" class="content-view active">
         <div class="pos-layout">
-          
-          <!-- POS Left Panel: Barcode input + Scanner simulator -->
           <div class="pos-left">
-            <!-- Barcode input area -->
             <div class="pos-card glass scanning-card">
-              <div class="card-header border-none">
-                <h3>Barcode Scanning Terminal</h3>
-                <span class="badge badge-accent animate-pulse">Ready for Scan</span>
-              </div>
+              <div class="card-header border-none"><h3>Barcode Scanning Terminal</h3><span class="badge badge-accent animate-pulse">Ready for Scan</span></div>
               <div class="barcode-input-container">
                 <div class="scanner-laser-line"></div>
                 <div class="input-icon-wrapper">
@@ -242,16 +147,11 @@
               </div>
               <p class="help-text">Simulate a barcode scanner guns' keyboard injection by entering a barcode and pressing <strong>Enter</strong>.</p>
             </div>
-
-            <!-- Barcode Quick-Simulators (preset buttons to simulate barcode scanner clicks) -->
             <div class="pos-card glass mt-4">
-              <div class="card-header">
-                <h3>Barcode Scanner Gun Simulator</h3>
-                <p class="text-secondary">Click a product below to simulate scanning its physical barcode label</p>
-              </div>
+              <div class="card-header"><h3>Barcode Scanner Gun Simulator</h3><p class="text-secondary">Click a product below to simulate scanning its physical barcode label</p></div>
               <div class="category-tabs" id="pos-category-tabs"><button type="button" class="category-tab active" data-category="all">All Items</button><button type="button" class="category-tab" data-category="Cigarette / Tobacco">🚬 Cigarette / Tobacco</button><button type="button" class="category-tab" data-category="Drinks">🥤 Drinks</button><button type="button" class="category-tab" data-category="Snacks / Ice Cream">🍫 Snacks / Ice Cream</button><button type="button" class="category-tab" data-category="Vapes">💨 Vapes</button></div>
               <div class="preset-simulator-grid" id="preset-simulator-list">
-                <!-- YOUR PRODUCT BUTTONS GO HERE -->
+                <!-- PASTE YOUR PRODUCT BUTTONS HERE -->
               </div>
             </div>
           </div>
@@ -259,8 +159,6 @@
       </section>
     </main>
   </div>
-
-  <!-- Link to your JavaScript file -->
   <script src="app.js"></script>
 </body>
 </html>
