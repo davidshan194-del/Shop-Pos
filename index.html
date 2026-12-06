@@ -1,164 +1,3996 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spiti Shopkeeper - POS &amp; Inventory Dashboard</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#00f2fe">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Spiti POS">
-  <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com/">
-  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="app-container">
-    <aside class="sidebar">
-      <div class="logo-area">
-        <div class="logo-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-        </div>
-        <span class="logo-text">Vip<span class="highlight">Späti</span></span>
-      </div>
-      <nav class="nav-menu">
-        <a href="#dashboard" class="nav-item" id="tab-btn-dashboard">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg></span>
-          <span class="nav-label">Dashboard</span>
-        </a>
-        <a href="#pos" class="nav-item active" id="tab-btn-pos">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg></span>
-          <span class="nav-label">Register / POS</span>
-          <span class="badge badge-pos-count" id="cart-badge-count" style="display: none;">0</span>
-        </a>
-        <a href="#inventory" class="nav-item" id="tab-btn-inventory">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></span>
-          <span class="nav-label">Inventory</span>
-        </a>
-        <a href="#transactions" class="nav-item" id="tab-btn-transactions">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-          <span class="nav-label">Transactions</span>
-        </a>
-        <a href="#finance" class="nav-item" id="tab-btn-finance">
-          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></span>
-          <span class="nav-label">Finance</span>
-        </a>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="status-indicator-container">
-          <div class="pulse-dot"></div>
-          <span class="status-text">System Live (Offline)</span>
-        </div>
-      </div>
-    </aside>
-    <main class="main-content">
-      <header class="top-header">
-        <div class="header-title-container">
-          <h1 id="page-title">Checkout Register</h1>
-          <p id="page-subtitle" class="text-secondary">Scan barcodes or select simulated products to fill cart</p>
-        </div>
-        <div class="header-actions">
-          <div id="live-clock" class="live-clock">5:13:33 PM</div>
-          <div class="user-badge">
-            <div class="avatar">Sp</div>
-            <div class="user-info">
-              <span class="username">David Admin</span>
-              <span class="role">Store Manager</span>
-            </div>
-          </div>
-        </div>
-      </header>
-      <section id="view-dashboard" class="content-view">
-        <div class="stats-grid">
-          <div class="stat-card glass">
-            <div class="stat-icon revenue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
-            <div class="stat-info"><span class="stat-label">Total Revenue Today</span><h2 class="stat-value" id="stat-revenue">€0.00</h2><p class="stat-subtext" id="stat-revenue-diff">Ledger records</p></div>
-          </div>
-          <div class="stat-card glass">
-            <div class="stat-icon transactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
-            <div class="stat-info"><span class="stat-label">Transactions Today</span><h2 class="stat-value" id="stat-transactions">0</h2><p class="stat-subtext" id="stat-trans-diff">Checkouts registered</p></div>
-          </div>
-          <div class="stat-card glass">
-            <div class="stat-icon method-split"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></div>
-            <div class="stat-info"><span class="stat-label">Payment Method Split</span><h2 class="stat-value" id="stat-split">0% Cash / 0% Card</h2><p class="stat-subtext" id="stat-split-details">Cash: €0.00 | Card: €0.00</p></div>
-          </div>
-          <div class="stat-card glass warning-card" id="stat-stock-alert-card" style="cursor: default;">
-            <div class="stat-icon stock-alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
-            <div class="stat-info"><span class="stat-label">Low Stock Alerts</span><h2 class="stat-value text-warning" id="stat-low-stock">0</h2><p class="stat-subtext" id="stat-low-stock-sub">Needs restocking</p></div>
-          </div>
-        </div>
-        <div class="dashboard-details-grid">
-          <div class="dashboard-panel glass">
-            <div class="panel-header"><h3>Today's Hourly Sales Summary</h3><p class="text-secondary">Visual distribution of recorded revenue</p></div>
-            <div class="panel-body chart-body">
-              <div class="svg-chart-container">
-                <svg id="dashboard-svg-chart" viewBox="0 0 500 200" width="100%" height="100%">
-                  <line x1="40" y1="20" x2="480" y2="20" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"></line>
-                  <line x1="40" y1="60" x2="480" y2="60" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"></line>
-                  <line x1="40" y1="100" x2="480" y2="100" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"></line>
-                  <line x1="40" y1="140" x2="480" y2="140" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"></line>
-                  <line x1="40" y1="170" x2="480" y2="170" stroke="rgba(255,255,255,0.2)"></line>
-                  <text x="30" y="24" class="chart-text text-right">Max</text>
-                  <text x="30" y="98" class="chart-text text-right">Mid</text>
-                  <text x="30" y="174" class="chart-text text-right">0</text>
-                  <g id="chart-bars-group">
-                    <defs>
-                      <linearGradient id="barGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="var(--color-accent)"></stop>
-                        <stop offset="100%" stop-color="var(--color-primary)"></stop>
-                      </linearGradient>
-                    </defs>
-                  </g>
-                  <g id="chart-x-labels-group" class="chart-text"><text x="63.33333333333333" y="188" text-anchor="middle" class="chart-text">09h</text><text x="99.99999999999999" y="188" text-anchor="middle" class="chart-text">10h</text><text x="136.66666666666666" y="188" text-anchor="middle" class="chart-text">11h</text><text x="173.33333333333334" y="188" text-anchor="middle" class="chart-text">12h</text><text x="210" y="188" text-anchor="middle" class="chart-text">13h</text><text x="246.66666666666666" y="188" text-anchor="middle" class="chart-text">14h</text><text x="283.3333333333333" y="188" text-anchor="middle" class="chart-text">15h</text><text x="319.99999999999994" y="188" text-anchor="middle" class="chart-text">16h</text><text x="356.66666666666663" y="188" text-anchor="middle" class="chart-text">17h</text><text x="393.3333333333333" y="188" text-anchor="middle" class="chart-text">18h</text><text x="429.99999999999994" y="188" text-anchor="middle" class="chart-text">19h</text><text x="466.66666666666663" y="188" text-anchor="middle" class="chart-text">20h</text></g>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div class="dashboard-panel glass flex-column">
-            <div class="panel-header"><h3>Products Sold Today</h3><p class="text-secondary">Aggregated items sold since start of day</p></div>
-            <div class="panel-body scrollable flex-grow">
-              <div class="table-container minimal">
-                <table class="data-table" id="table-sold-today">
-                  <thead><tr><th>Product</th><th class="text-right">Qty Sold</th><th class="text-right">Revenue</th></tr></thead>
-                  <tbody id="sold-today-list">
-                    <tr><td colspan="3" class="text-center text-muted py-4">No products sold today. Run checkouts to populate dashboard metrics.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="view-pos" class="content-view active">
-        <div class="pos-layout">
-          <div class="pos-left">
-            <div class="pos-card glass scanning-card">
-              <div class="card-header border-none"><h3>Barcode Scanning Terminal</h3><span class="badge badge-accent animate-pulse">Ready for Scan</span></div>
-              <div class="barcode-input-container">
-                <div class="scanner-laser-line"></div>
-                <div class="input-icon-wrapper">
-                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline></svg>
-                  <input type="text" id="pos-barcode-input" placeholder="Scan Barcode (or type &amp; press Enter)..." autofocus="" autocomplete="off">
-                </div>
-                <button class="btn btn-primary" id="btn-manual-scan">Scan</button>
-              </div>
-              <p class="help-text">Simulate a barcode scanner guns' keyboard injection by entering a barcode and pressing <strong>Enter</strong>.</p>
-            </div>
-            <div class="pos-card glass mt-4">
-              <div class="card-header"><h3>Barcode Scanner Gun Simulator</h3><p class="text-secondary">Click a product below to simulate scanning its physical barcode label</p></div>
-              <div class="category-tabs" id="pos-category-tabs"><button type="button" class="category-tab active" data-category="all">All Items</button><button type="button" class="category-tab" data-category="Cigarette / Tobacco">🚬 Cigarette / Tobacco</button><button type="button" class="category-tab" data-category="Drinks">🥤 Drinks</button><button type="button" class="category-tab" data-category="Snacks / Ice Cream">🍫 Snacks / Ice Cream</button><button type="button" class="category-tab" data-category="Vapes">💨 Vapes</button></div>
-              <div class="preset-simulator-grid" id="preset-simulator-list">
-                <!-- PASTE YOUR PRODUCT BUTTONS HERE -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-  <script src="app.js"></script>
-</body>
-</html>
+{
+  "type": "spiti-pos-backup",
+  "version": 1,
+  "exportedAt": "2026-10-18T13:07:23.204Z",
+  "inventory": [
+    {
+      "id": "1784106249855",
+      "name": "Strandrauber Natur Radler (Zitrone and Keller Bier)",
+      "category": "Drinks",
+      "barcode": "4014807211206",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784106390882",
+      "name": "Strandrauber Natur Radler (Mango and Atlantik Ale)",
+      "category": "Drinks",
+      "barcode": "4014807222820",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108139552",
+      "name": "Stortebeker Bernsteinweizen",
+      "category": "Drinks",
+      "barcode": "4014807202044",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108197777",
+      "name": "Stortebeker Baltik Lager",
+      "category": "Drinks",
+      "barcode": "4014807207650",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108272509",
+      "name": "Stortebeker Keller Bier 1402",
+      "category": "Drinks",
+      "barcode": "4014807001029",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108316591",
+      "name": "Stortebeker Sommer wit",
+      "category": "Drinks",
+      "barcode": "4014807212586",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108386140",
+      "name": "Stortebeker Schwarz Bier",
+      "category": "Drinks",
+      "barcode": "4014807364025",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108458952",
+      "name": "Stortebeker Pilsener Bier",
+      "category": "Drinks",
+      "barcode": "4014807364001",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108550130",
+      "name": "Stortebeker Nordisch hell",
+      "category": "Drinks",
+      "barcode": "4014807219592",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108691050",
+      "name": "Stortebeker Atlantik Ale",
+      "category": "Drinks",
+      "barcode": "4014807204840",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108778732",
+      "name": "Stortebeker Wild Coast Ale",
+      "category": "Drinks",
+      "barcode": "4014807224060",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108839881",
+      "name": "Stortebeker New England IPA",
+      "category": "Drinks",
+      "barcode": "4014807221403",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784109560952",
+      "name": "Stortebeker Pazifik Ale",
+      "category": "Drinks",
+      "barcode": "4014807218212",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 9,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784110702525",
+      "name": "Stortebeker Altantik Ale (Alkohol Frei)",
+      "category": "Drinks",
+      "barcode": "4014807210896",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111332761",
+      "name": "Pilsner Urquell",
+      "category": "Drinks",
+      "barcode": "8594404110110",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111433610",
+      "name": "Budweiser Budvar Original Czech Lager",
+      "category": "Drinks",
+      "barcode": "8594403110111",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111532278",
+      "name": "Rothaus Pils (Big Bottle)",
+      "category": "Drinks",
+      "barcode": "41051818",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111617237",
+      "name": "Bier Geschmack Braucht Keinen Namen",
+      "category": "Drinks",
+      "barcode": "42271406",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111758172",
+      "name": "Schultheiss Pilsener",
+      "category": "Drinks",
+      "barcode": "4004160005093",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111828058",
+      "name": "Carlsberg Premium Lager Beer",
+      "category": "Drinks",
+      "barcode": "5740600514143",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111906214",
+      "name": "Carlsberg Elephant Strong Beer",
+      "category": "Drinks",
+      "barcode": "5740600510008",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112039761",
+      "name": "Schofferhofer Weizen Dunkel",
+      "category": "Drinks",
+      "barcode": "4053400001944",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112127720",
+      "name": "Schofferhofer Weizen 0.0 Alkohol Frei",
+      "category": "Drinks",
+      "barcode": "4053400201597",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112182898",
+      "name": "Schofferhofer Weizen Kristall",
+      "category": "Drinks",
+      "barcode": "4053400001166",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112342464",
+      "name": "Schofferhofer Weizen Naturtrub",
+      "category": "Drinks",
+      "barcode": "4053400001159",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112418882",
+      "name": "Gosser NaturRadler",
+      "category": "Drinks",
+      "barcode": "90288104",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112490257",
+      "name": "Bitburger Premium Pils",
+      "category": "Drinks",
+      "barcode": "4102430015008",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112620023",
+      "name": "Veltins Pilsener 0.0 Alkohol Frei",
+      "category": "Drinks",
+      "barcode": "4005249002569",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112668457",
+      "name": "Veltins Pilsener",
+      "category": "Drinks",
+      "barcode": "4005249000565",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112726756",
+      "name": "Krombacher Pils",
+      "category": "Drinks",
+      "barcode": "4008287054026",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112795354",
+      "name": "Krombacher Natur Radler",
+      "category": "Drinks",
+      "barcode": "4008287940947",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112849013",
+      "name": "Krombacher Natur Radler 0.0 Alkohol Frei",
+      "category": "Drinks",
+      "barcode": "4008287956245",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112936058",
+      "name": "Krombacher 0.0 Pils Isotonisch Alkohol Frei",
+      "category": "Drinks",
+      "barcode": "4008287914368",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112992505",
+      "name": "Tyskie Poland",
+      "category": "Drinks",
+      "barcode": "5901359062013",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113039613",
+      "name": "Zywiec Premium Beer",
+      "category": "Drinks",
+      "barcode": "5901559130000",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113133690",
+      "name": "Franziskaner Weissbier Premium Weissbier",
+      "category": "Drinks",
+      "barcode": "4072700001072",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113235744",
+      "name": "Paulaner Munchen Hefe Weissbier Naturtrub",
+      "category": "Drinks",
+      "barcode": "4066600641964",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113314076",
+      "name": "Paulaner Munchen Weissbier Kristallklar",
+      "category": "Drinks",
+      "barcode": "4066600641902",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113397310",
+      "name": "Berliner Kindl Natur Radler Grapefruit",
+      "category": "Drinks",
+      "barcode": "4053400201931",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113481777",
+      "name": "Berliner Kindl Natur Radler Zitrone",
+      "category": "Drinks",
+      "barcode": "4053400287355",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113548420",
+      "name": "Flensburger Pilsener",
+      "category": "Drinks",
+      "barcode": "41030837",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113643398",
+      "name": "Berliner Kindl Jubilaums Pilsener Premium",
+      "category": "Drinks",
+      "barcode": "4100080000931",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113708845",
+      "name": "Berliner Pilsner",
+      "category": "Drinks",
+      "barcode": "4004160005338",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 8,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113753005",
+      "name": "Berliner Natur Radler",
+      "category": "Drinks",
+      "barcode": "4053400209937",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l4053400209937"
+    },
+    {
+      "id": "1784113854416",
+      "name": "Berliner Kindl Bock Hell",
+      "category": "Drinks",
+      "barcode": "4100080000528",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113898990",
+      "name": "Berliner Kindl Bock Dunkel",
+      "category": "Drinks",
+      "barcode": "4100080000542",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113941872",
+      "name": "Berliner Pranke",
+      "category": "Drinks",
+      "barcode": "4053400208749",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114003378",
+      "name": "Erdinger Kristall",
+      "category": "Drinks",
+      "barcode": "4002103000020",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114075315",
+      "name": "Andechs Kloster Green",
+      "category": "Drinks",
+      "barcode": "4013024000013",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114124003",
+      "name": "Andechs Kloster Red",
+      "category": "Drinks",
+      "barcode": "4013024000211",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114183586",
+      "name": "Andechs Kloster Yellow",
+      "category": "Drinks",
+      "barcode": "4013024001317",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114252094",
+      "name": "Porter Lausitzer",
+      "category": "Drinks",
+      "barcode": "4018588003302",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114310623",
+      "name": "Warsteiner Pilsener",
+      "category": "Drinks",
+      "barcode": "4000856005446",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114351648",
+      "name": "Lech Premium",
+      "category": "Drinks",
+      "barcode": "5901359162010",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114412724",
+      "name": "Jever Fun Alkoholfrei Pilsener",
+      "category": "Drinks",
+      "barcode": "4008948194016",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114466758",
+      "name": "Jever Pilsener",
+      "category": "Drinks",
+      "barcode": "4008948027000",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114521276",
+      "name": "Becks Gold",
+      "category": "Drinks",
+      "barcode": "42111719",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114591195",
+      "name": "Becks Blue Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "42021322",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114665223",
+      "name": "Becks Red Original",
+      "category": "Drinks",
+      "barcode": "41001318",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114717567",
+      "name": "Sternburg Export",
+      "category": "Drinks",
+      "barcode": "41057759",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114760786",
+      "name": "Sternburg Radler",
+      "category": "Drinks",
+      "barcode": "4105760121661",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114804044",
+      "name": "Pilsator Pilsener",
+      "category": "Drinks",
+      "barcode": "4042269121207",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114964738",
+      "name": "Wernesgruner Pils Legende",
+      "category": "Drinks",
+      "barcode": "4015444000017",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115043623",
+      "name": "Benediktiner Weissbier Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "4052197001205",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115098416",
+      "name": "Schnieder Weisse Kristall",
+      "category": "Drinks",
+      "barcode": "4003669016500",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115180973",
+      "name": "Schneider Weisse Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "4003669016906",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115257508",
+      "name": "Honigbier Odin Trunk",
+      "category": "Drinks",
+      "barcode": "41060568",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115323591",
+      "name": "Blumers Original Number 9 Recipe",
+      "category": "Drinks",
+      "barcode": "5411718910973",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115398570",
+      "name": "Blumers Crushed Red Berries and Lime Number 17 Recipe",
+      "category": "Drinks",
+      "barcode": "5411718910997",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115444739",
+      "name": "Blumers Pear Number 10 Recipe",
+      "category": "Drinks",
+      "barcode": "5411718911017",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115534427",
+      "name": "Christinen Spritzig Naturliches Mineralwasser",
+      "category": "Drinks",
+      "barcode": "4042600366083",
+      "price": 1.7,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784116478644",
+      "name": "Christinen Multivitamin",
+      "category": "Drinks",
+      "barcode": "4042600366489",
+      "price": 1.7,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784116551284",
+      "name": "Astra Urtyp",
+      "category": "Drinks",
+      "barcode": "42278153",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784116694718",
+      "name": "Astra Rotlicht",
+      "category": "Drinks",
+      "barcode": "42140962",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784116766506",
+      "name": "Grevensteiner",
+      "category": "Drinks",
+      "barcode": "4005249002019",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784116831155",
+      "name": "Heineken Can",
+      "category": "Drinks",
+      "barcode": "87120462",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784116888446",
+      "name": "Desperados Can",
+      "category": "Drinks",
+      "barcode": "3119780251889",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784117018576",
+      "name": "Berliner Can",
+      "category": "Drinks",
+      "barcode": "4053400257624",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784117105164",
+      "name": "Schultheiss Pilsener Can",
+      "category": "Drinks",
+      "barcode": "4053400257648",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784117247174",
+      "name": "Heineken Original Small",
+      "category": "Drinks",
+      "barcode": "8712000900205",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.25l"
+    },
+    {
+      "id": "1784117311928",
+      "name": "Heineken Original Medium",
+      "category": "Drinks",
+      "barcode": "8712000900663",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784117412873",
+      "name": "Heineken 0.0 Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "8712000050139",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784117459866",
+      "name": "Tiger Asian Lager",
+      "category": "Drinks",
+      "barcode": "086428260332",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784117511878",
+      "name": "Desperados Bottle",
+      "category": "Drinks",
+      "barcode": "9028800148952",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784117578532",
+      "name": "Corona Extra",
+      "category": "Drinks",
+      "barcode": "75033927",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "355ml"
+    },
+    {
+      "id": "1784119561541",
+      "name": "Corona Cera 0.0 Alkoholfrie",
+      "category": "Drinks",
+      "barcode": "5410228292876",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "355ml"
+    },
+    {
+      "id": "1784119648557",
+      "name": "Peroni Nastro Azzurro",
+      "category": "Drinks",
+      "barcode": "8008440042743",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784119733483",
+      "name": "Peroni Nastro Azzurro 0.0 Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "8594404023298",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784119805966",
+      "name": "BRLO Helles",
+      "category": "Drinks",
+      "barcode": "4260402630014",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784119882191",
+      "name": "BRLO German Ipa",
+      "category": "Drinks",
+      "barcode": "4260402631073",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784119914011",
+      "name": "BRLO Pale ale",
+      "category": "Drinks",
+      "barcode": "4260402630021",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784119984137",
+      "name": "BRLO Naked Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "4260402630588",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784120053621",
+      "name": "Salitos Blue",
+      "category": "Drinks",
+      "barcode": "4025127096077",
+      "price": 3.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120110374",
+      "name": "Salitos Pink",
+      "category": "Drinks",
+      "barcode": "4025127085071",
+      "price": 3.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120165806",
+      "name": "Salitos Ice",
+      "category": "Drinks",
+      "barcode": "4025127016938",
+      "price": 3.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120210977",
+      "name": "Salitos Mojito",
+      "category": "Drinks",
+      "barcode": "4025127085354",
+      "price": 3.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120276356",
+      "name": "Salitos Original",
+      "category": "Drinks",
+      "barcode": "4025127014972",
+      "price": 3.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120385732",
+      "name": "Lammsbrau Neumarkter Bio Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "4012852001650",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784120452114",
+      "name": "San Miguel Especial",
+      "category": "Drinks",
+      "barcode": "8410655000553",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120592282",
+      "name": "Budweiser Budvar Original Czech Lager (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "8594403410129",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784120678443",
+      "name": "Anheuser Busch Bud",
+      "category": "Drinks",
+      "barcode": "4100130022081",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "300ml"
+    },
+    {
+      "id": "1784120766335",
+      "name": "Warsteiner Pilsener",
+      "category": "Drinks",
+      "barcode": "4000856005422",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784120845200",
+      "name": "Becks Red Original (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "41001301",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120955861",
+      "name": "Becks Blue Alkoholfrei (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "42021315",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784121126074",
+      "name": "Becks Green Lemon (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "42111702",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784121192944",
+      "name": "Becks Gold (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "42077442",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784121279326",
+      "name": "Jever Fun Alkoholfrei (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "4008948191015",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784121340712",
+      "name": "Jever Pilsener (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "4008948023019",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784121460110",
+      "name": "Berliner Kindl Weisse Himbeere",
+      "category": "Drinks",
+      "barcode": "4053400257372",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784121712590",
+      "name": "Berliner Kindl Weisse Waldmeister",
+      "category": "Drinks",
+      "barcode": "4053400257389",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784121781010",
+      "name": "Berliner Pilsener (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "4004160019410",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784122035134",
+      "name": "Berliner Kindl Jubilaums Pilsener (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "4100080000368",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784122256351",
+      "name": "Rothaus Natur Radler Zitronen Zapfle 0.0 Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "42425670",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784122315908",
+      "name": "Rothaus Alkoholfrei Tannen Zapfle",
+      "category": "Drinks",
+      "barcode": "41051801",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784122457267",
+      "name": "Rothaus Pils Tannen Zapfle",
+      "category": "Drinks",
+      "barcode": "41051825",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784122538937",
+      "name": "Rothaus Brau Schwarzwald Zapfle Naturtrub",
+      "category": "Drinks",
+      "barcode": "42313830",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784122665726",
+      "name": "Rothaus Natur Radler Limetten Zapfle Naturtrub",
+      "category": "Drinks",
+      "barcode": "41051887",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784122820107",
+      "name": "Tucher Original Nurnberger Rotbier Naturtrub",
+      "category": "Drinks",
+      "barcode": "4006298013704",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 9,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784122882811",
+      "name": "Weihenstephaner Helles",
+      "category": "Drinks",
+      "barcode": "4105120003057",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784122981717",
+      "name": "Edelstoff Exportbier",
+      "category": "Drinks",
+      "barcode": "4105250024007",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784123055290",
+      "name": "Gruner Vollbier Hell",
+      "category": "Drinks",
+      "barcode": "4076300001524",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000000",
+      "name": "Red Bull Sea Blue Edition",
+      "category": "Drinks",
+      "barcode": "90453885",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000001",
+      "name": "Red Bull Blue Edition",
+      "category": "Drinks",
+      "barcode": "90376603",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000002",
+      "name": "Red Bull Yellow Edition",
+      "category": "Drinks",
+      "barcode": "90415722",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000003",
+      "name": "Red Bull Peach Edition",
+      "category": "Drinks",
+      "barcode": "90474514",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000004",
+      "name": "Red Bull Sugar Free",
+      "category": "Drinks",
+      "barcode": "90162480",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000005",
+      "name": "Red Bull Zero",
+      "category": "Drinks",
+      "barcode": "90415296",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000006",
+      "name": "Red Bull Original",
+      "category": "Drinks",
+      "barcode": "90162565",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000007",
+      "name": "Red Bull White Edition",
+      "category": "Drinks",
+      "barcode": "90433627",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000008",
+      "name": "Red Bull Apricot Edition",
+      "category": "Drinks",
+      "barcode": "90448638",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000009",
+      "name": "Red Bull Summer Edition",
+      "category": "Drinks",
+      "barcode": "90493119",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000010",
+      "name": "Red Bull Green Edition",
+      "category": "Drinks",
+      "barcode": "90446832",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000011",
+      "name": "28 Black Acai Zero",
+      "category": "Drinks",
+      "barcode": "4260160952014",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000012",
+      "name": "28 Black Acai",
+      "category": "Drinks",
+      "barcode": "4260160950010",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000013",
+      "name": "28 Black Sour Cherry",
+      "category": "Drinks",
+      "barcode": "4260160950874",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "250ml"
+    },
+    {
+      "id": "1784200000014",
+      "name": "Organics Black Orange By Red Bull",
+      "category": "Drinks",
+      "barcode": "9002490278960",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784200000015",
+      "name": "Monster Energy Green Original",
+      "category": "Drinks",
+      "barcode": "506033563528",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "500ml"
+    },
+    {
+      "id": "1784200000016",
+      "name": "Monster Energy White Edition",
+      "category": "Drinks",
+      "barcode": "5060337500401",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "500ml"
+    },
+    {
+      "id": "1784200000017",
+      "name": "Monster Energy Juiced Edition",
+      "category": "Drinks",
+      "barcode": "5060517888510",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 9,
+      "limit": 5,
+      "unit": "500ml"
+    },
+    {
+      "id": "1784200000018",
+      "name": "Red Bull Original (Big)",
+      "category": "Drinks",
+      "barcode": "9002490206840",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "355ml"
+    },
+    {
+      "id": "1784200000019",
+      "name": "Fuze Tea (all Flovours)",
+      "category": "Drinks",
+      "barcode": "42116417",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.4l"
+    },
+    {
+      "id": "1784200000020",
+      "name": "Vio Bio Limo Orange",
+      "category": "Drinks",
+      "barcode": "5449000146571",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000021",
+      "name": "Vio Bio Limo Zitrone and Limette",
+      "category": "Drinks",
+      "barcode": "5449000147097",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000022",
+      "name": "Power Ade Red",
+      "category": "Drinks",
+      "barcode": "90357367",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000023",
+      "name": "Power Ade Blue",
+      "category": "Drinks",
+      "barcode": "90357350",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000024",
+      "name": "Mountain Dew (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "4062139002337",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000025",
+      "name": "Volvic Still Wasser (Small)",
+      "category": "Drinks",
+      "barcode": "30640240188",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.75l"
+    },
+    {
+      "id": "1784200000026",
+      "name": "Vio Still Wasser",
+      "category": "Drinks",
+      "barcode": "41005958",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 8,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000027",
+      "name": "Vio Spritzig Wasser",
+      "category": "Drinks",
+      "barcode": "41005965",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000028",
+      "name": "Vio Medium Wasser",
+      "category": "Drinks",
+      "barcode": "41005941",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000029",
+      "name": "Capri Sun (Multi Vitamin)",
+      "category": "Drinks",
+      "barcode": "4000177032695",
+      "price": 0.8,
+      "costPrice": 0,
+      "stock": 9,
+      "limit": 5,
+      "unit": "200ml"
+    },
+    {
+      "id": "1784200000030",
+      "name": "Capri Sun (Kirsche Cerise)",
+      "category": "Drinks",
+      "barcode": "4000177996003",
+      "price": 0.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "200ml"
+    },
+    {
+      "id": "1784200000031",
+      "name": "Bravo Zitrone",
+      "category": "Drinks",
+      "barcode": "9008700241014",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "500ml"
+    },
+    {
+      "id": "1784200000032",
+      "name": "Bravo Mangos Ananas",
+      "category": "Drinks",
+      "barcode": "9008700241052",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "500ml"
+    },
+    {
+      "id": "1784200000033",
+      "name": "Bravo Pfirsich",
+      "category": "Drinks",
+      "barcode": "9008700240956",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "500ml"
+    },
+    {
+      "id": "1784200000034",
+      "name": "Fanta Original Can",
+      "category": "Drinks",
+      "barcode": "5000112604726",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784200000035",
+      "name": "Coco Cola Original Taste Can",
+      "category": "Drinks",
+      "barcode": "5000112602029",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784200000036",
+      "name": "Sprite Can",
+      "category": "Drinks",
+      "barcode": "5000112604740",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784200000037",
+      "name": "Liptone Pfirsich can",
+      "category": "Drinks",
+      "barcode": "4062139025039",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784200000038",
+      "name": "Coca Cola Zero Sugar can",
+      "category": "Drinks",
+      "barcode": "5000112604450",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784200000039",
+      "name": "Lipton Zitrone Can",
+      "category": "Drinks",
+      "barcode": "4062139025015",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784200000040",
+      "name": "Coco Cola Zero Suger (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "5000112552232",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000041",
+      "name": "Coca Cola Original Taste ( Small Bottle)",
+      "category": "Drinks",
+      "barcode": "5000112548068",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 9,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000042",
+      "name": "Fanta (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "5000112548082",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000043",
+      "name": "Sprite (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "5000112548129",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784200000044",
+      "name": "Coca Cola Zero Sugar, Koffien, Kalorien",
+      "category": "Drinks",
+      "barcode": "5000112668872",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784200000045",
+      "name": "Cola Orange Remix Lemonades",
+      "category": "Drinks",
+      "barcode": "42516002",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784899568582",
+      "name": "Marlboro Red 15Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42491941",
+      "price": 15,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "34"
+    },
+    {
+      "id": "1784899621411",
+      "name": "Marlboro Red 12Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42466475",
+      "price": 12,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "28"
+    },
+    {
+      "id": "1784899699706",
+      "name": "Marlboro Red 10Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42466444",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "22"
+    },
+    {
+      "id": "1784899863475",
+      "name": "Marlboro Red 9.40Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42491910",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1784899966551",
+      "name": "Marlboro Gold 15Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42492047",
+      "price": 15,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "34"
+    },
+    {
+      "id": "1784900034165",
+      "name": "Marlboro gold 12Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42466499",
+      "price": 12,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "28"
+    },
+    {
+      "id": "1784900242349",
+      "name": "Marlboro gold 10Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42466482",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "22"
+    },
+    {
+      "id": "1785229583411",
+      "name": "Marlboro Gold 9.40Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42466116",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785229630026",
+      "name": "Marlboro Silver Blue 9.40Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42466550",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785229782851",
+      "name": "Marlboro Mix 12Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42466413",
+      "price": 12,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "28"
+    },
+    {
+      "id": "1785229815027",
+      "name": "Marlboro Mix 10Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42466390",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "22"
+    },
+    {
+      "id": "1785229854044",
+      "name": "Marlboro Mix 9.40Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42466277",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785229909954",
+      "name": "Davidoff Classic Brown 9.40Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500026947",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785229978396",
+      "name": "Davidoff Gold 9.40Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500026978",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785230061442",
+      "name": "Davidoff Gold S/L Line (Slim) 9.40Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500027005",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785232742607",
+      "name": "Vogue Bleue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42502456",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785232874715",
+      "name": "Vogue Lilas Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42502524",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785232978136",
+      "name": "Pall Mall Friends Edition Red Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42504788",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "26"
+    },
+    {
+      "id": "1785233055188",
+      "name": "Pall Mall Friends Edition Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42504771",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "26"
+    },
+    {
+      "id": "1785233280025",
+      "name": "Pall Mall Friends Edition Brown Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42504733",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "26"
+    },
+    {
+      "id": "1785233342454",
+      "name": "Pall Mall Brown Blue (Small) Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42502708",
+      "price": 9.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785233382569",
+      "name": "Pall Mall Brown Red (Small) Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42502746",
+      "price": 9.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785233632928",
+      "name": "Camel Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42486718",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "24"
+    },
+    {
+      "id": "1785233665568",
+      "name": "Camel Yellow Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42486664",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "24"
+    },
+    {
+      "id": "1785233795102",
+      "name": "Gauloises Blue 9.40Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500027722",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785233894198",
+      "name": "Gauloises Blue 10Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500027753",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "22"
+    },
+    {
+      "id": "1785233983484",
+      "name": "Gauloises Gold 10Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500014722",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "24"
+    },
+    {
+      "id": "1785234076631",
+      "name": "Gauloises Red 10Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500027609",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "22"
+    },
+    {
+      "id": "1785234315585",
+      "name": "Lucky Strike Authentic Blue 10Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42500087",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "22"
+    },
+    {
+      "id": "1785234474217",
+      "name": "Lucky Strike Authentic Red 10Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42500247",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "22"
+    },
+    {
+      "id": "1785234563513",
+      "name": "Lucky Strike Original Red-White Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42500650",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "22"
+    },
+    {
+      "id": "1785234903929",
+      "name": "Lucky Strike Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42502999",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785236095786",
+      "name": "Heets Amber Selection Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500045902",
+      "price": 7.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785236166452",
+      "name": "Heets Bronze Selection Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500045926",
+      "price": 7.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785236234984",
+      "name": "Heets Yellow Green Selection Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500045971",
+      "price": 7.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785236306438",
+      "name": "Heets Yellow Selection Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500045919",
+      "price": 7.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785236448811",
+      "name": "Terea Turquoise Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500047203",
+      "price": 7.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785236506602",
+      "name": "Terea Silver Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500047265",
+      "price": 7.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785236664748",
+      "name": "Terea Yellow Green Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500047197",
+      "price": 7.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785236718460",
+      "name": "Terea Russet Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500047241",
+      "price": 7.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785236808239",
+      "name": "Terea Amber Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500047180",
+      "price": 7.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785236908516",
+      "name": "Terea Warm Fuse Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500046077",
+      "price": 7.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785236964186",
+      "name": "Terea Sienna Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500047234",
+      "price": 7.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785237053765",
+      "name": "Terea Bronze Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500046152",
+      "price": 7.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785237108996",
+      "name": "Terea Yellow Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500047227",
+      "price": 7.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785237228576",
+      "name": "Terea Teak Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500047258",
+      "price": 7.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785237364577",
+      "name": "Parliament Night Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42492535",
+      "price": 9.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785237514766",
+      "name": "NIL Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42486732",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785237588187",
+      "name": "The King Centrio Blue",
+      "category": "Cigarette / Tobacco",
+      "barcode": "3800162429384",
+      "price": 6.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785237647255",
+      "name": "Corset Coral Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "3800162429506",
+      "price": 7,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785237699060",
+      "name": "Auslese De Luxe Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42446446",
+      "price": 8.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785237750558",
+      "name": "Allure White Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42441656",
+      "price": 13,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "40"
+    },
+    {
+      "id": "1785237835187",
+      "name": "P and S Filter Players Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500029191",
+      "price": 9.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785237946878",
+      "name": "Winston Black 8.60Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42455516",
+      "price": 8.6,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785238014082",
+      "name": "John Player Special Black Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500019307",
+      "price": 8.6,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785238075551",
+      "name": "Winston Red 10Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42486831",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "26"
+    },
+    {
+      "id": "1785238224975",
+      "name": "Rauchen ist Todlich Villiger 1492 Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4069400016550",
+      "price": 21.6,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "8"
+    },
+    {
+      "id": "1785238315661",
+      "name": "Chesterfield Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42463269",
+      "price": 8.6,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785238445345",
+      "name": "American Spirit Selected Red Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42486602",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785238562670",
+      "name": "Fred Yellow Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "7640119424118",
+      "price": 9,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785239320441",
+      "name": "Manitou Org Blend N09 Cigarette Green",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42509677",
+      "price": 9,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785239403877",
+      "name": "L and M Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42465867",
+      "price": 9,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785239480569",
+      "name": "West Polar Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500008226",
+      "price": 8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785239522499",
+      "name": "West Silver Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500016795",
+      "price": 8.3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785239562265",
+      "name": "West Original Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500028200",
+      "price": 9.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785239690190",
+      "name": "American Spirit Original Yellow Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42486596",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785239751511",
+      "name": "American Spirit Original Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42486589",
+      "price": 9.4,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785239838261",
+      "name": "R1 Red Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030400670066",
+      "price": 7.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785239869909",
+      "name": "R1 Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500033457",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785240020885",
+      "name": "Pueblo Yellow Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42487531",
+      "price": 7.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785240214892",
+      "name": "Pueblo Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42487517",
+      "price": 7.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785240279713",
+      "name": "Dunhill Blue Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42473817",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785240343639",
+      "name": "Parisienne",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42502647",
+      "price": 9.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785240409544",
+      "name": "Prince Rich Red Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42478980",
+      "price": 10.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "22"
+    },
+    {
+      "id": "1785240525813",
+      "name": "Pepe Dark Green Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42488293",
+      "price": 7.9,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785242737801",
+      "name": "Pepe Rich Green cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42509615",
+      "price": 8.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785242795771",
+      "name": "Pepe Bright Green Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42509622",
+      "price": 8.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785242917626",
+      "name": "Pepe Fine Green Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42509639",
+      "price": 8.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785242961478",
+      "name": "Lord Extra Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42411536",
+      "price": 8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "20"
+    },
+    {
+      "id": "1785243021590",
+      "name": "Pall Mall Red 3Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4031300309391",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "17"
+    },
+    {
+      "id": "1785243102669",
+      "name": "Burton Red 2.70Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4012922863171",
+      "price": 2.7,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "17"
+    },
+    {
+      "id": "1785243225914",
+      "name": "Matrix Red 2.5Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "5998900519782",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "17"
+    },
+    {
+      "id": "1785243467295",
+      "name": "Break Original 2.70Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "8720400606146",
+      "price": 2.7,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "17"
+    },
+    {
+      "id": "1785243546030",
+      "name": "Newminster American Blend 3.80Euro Cigarette",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4069400026580",
+      "price": 3.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "23"
+    },
+    {
+      "id": "1785243743954",
+      "name": "Club Mate Zero Original",
+      "category": "Drinks",
+      "barcode": "4029764001906",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "500ml"
+    },
+    {
+      "id": "1785243790993",
+      "name": "Club Mate Beere Original",
+      "category": "Drinks",
+      "barcode": "4029764001913",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "500 ml"
+    },
+    {
+      "id": "1785243835702",
+      "name": "Club Mate Ice Tea",
+      "category": "Drinks",
+      "barcode": "4029764001814",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "500ml"
+    },
+    {
+      "id": "1785244035337",
+      "name": "Club Mate Granat",
+      "category": "Drinks",
+      "barcode": "4029764001401",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "500ml"
+    },
+    {
+      "id": "1785244125781",
+      "name": "Spezi Original",
+      "category": "Drinks",
+      "barcode": "41045848",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "500 ml"
+    },
+    {
+      "id": "1785244172676",
+      "name": "Spezi Paulaner",
+      "category": "Drinks",
+      "barcode": "4066600603405",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "500 ml"
+    },
+    {
+      "id": "1785244329244",
+      "name": "Voelkel BioZisch Mate",
+      "category": "Drinks",
+      "barcode": "4015533023620",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785244418636",
+      "name": "Voelkel BioZisch Matcha Mango",
+      "category": "Drinks",
+      "barcode": "4015533064128",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785244464112",
+      "name": "Voelkel BioZisch Matcha",
+      "category": "Drinks",
+      "barcode": "4015533029431",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785244532170",
+      "name": "Voelkel Fairer Eistee Gruner Tee Matcha",
+      "category": "Drinks",
+      "barcode": "4015533027758",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785244681586",
+      "name": "Voelkel Fairer Eistee Pfirsich Zitrone",
+      "category": "Drinks",
+      "barcode": "4015533040627",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785244759220",
+      "name": "Voelkel Rhabarber Schorle",
+      "category": "Drinks",
+      "barcode": "4015533022838",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 9,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785244811163",
+      "name": "Voelkel Apfel Schorle",
+      "category": "Drinks",
+      "barcode": "4015533010262",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 8,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785244954243",
+      "name": "Voelkel Apfel Beeren Schorle",
+      "category": "Drinks",
+      "barcode": "4015533010804",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785245101228",
+      "name": "Voelkel Apfel Grapefruit Schorle",
+      "category": "Drinks",
+      "barcode": "4015533048784",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785245163747",
+      "name": "Voelkel Fairer Eistee Himbeere Hibiskus",
+      "category": "Drinks",
+      "barcode": "4015533027734",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785245381390",
+      "name": "Voelkel BioZisch Gruke",
+      "category": "Drinks",
+      "barcode": "4015533028236",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1785245423880",
+      "name": "Voelkel BioZisch Matcha",
+      "category": "Drinks",
+      "barcode": "4015533025419",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1785245458428",
+      "name": "Voelkel BioZisch Mate",
+      "category": "Drinks",
+      "barcode": "4015533022289",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1785245495700",
+      "name": "Voelkel BioZisch Natur Orange",
+      "category": "Drinks",
+      "barcode": "4015533014956",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1785245736204",
+      "name": "Voelkel BioZisch Himbeer Cassis",
+      "category": "Drinks",
+      "barcode": "4015533014970",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 9,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1785245773900",
+      "name": "Voelkel BioZisch Ingwer",
+      "category": "Drinks",
+      "barcode": "4015533019586",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1785245832240",
+      "name": "Voelkel BioZisch Rhabarber",
+      "category": "Drinks",
+      "barcode": "4015533017834",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1785245877421",
+      "name": "Voelkel Bio Apfel Schorle",
+      "category": "Drinks",
+      "barcode": "4015533025259",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1785246202822",
+      "name": "Mio Mio Mate Original",
+      "category": "Drinks",
+      "barcode": "4002846034504",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785246255938",
+      "name": "Mio Mio Orange Koffein",
+      "category": "Drinks",
+      "barcode": "4002846034887",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785246292985",
+      "name": "Mio Mio Cola und Orange",
+      "category": "Drinks",
+      "barcode": "4002846034962",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785246341662",
+      "name": "Mio Mio Mate und Banana",
+      "category": "Drinks",
+      "barcode": "4002846034559",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785246433652",
+      "name": "Mio Mio Lemon und Koffein",
+      "category": "Drinks",
+      "barcode": "4002846034894",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785246483045",
+      "name": "Mio Mio Pomegranate und Guarana",
+      "category": "Drinks",
+      "barcode": "4002846034757",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785246605331",
+      "name": "Mio Mio Cola Original",
+      "category": "Drinks",
+      "barcode": "4002846034306",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785246654920",
+      "name": "Mio Mio Mate und Ginger",
+      "category": "Drinks",
+      "barcode": "4002846034603",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785246947296",
+      "name": "Coca Cola Original Taste Big Bottle",
+      "category": "Drinks",
+      "barcode": "5449000017888",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785247020930",
+      "name": "Coca Cola Zero Sugar Big Bottle",
+      "category": "Drinks",
+      "barcode": "5449000134264",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785247071028",
+      "name": "Fanta Big Bottle",
+      "category": "Drinks",
+      "barcode": "5449000017918",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785247326944",
+      "name": "Coca Cola Light Big Bottle",
+      "category": "Drinks",
+      "barcode": "5449000017895",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785247390025",
+      "name": "Spree Quell Still Wasser Big Bottle",
+      "category": "Drinks",
+      "barcode": "4015732007155",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785247451585",
+      "name": "Sprite Big Bottle",
+      "category": "Drinks",
+      "barcode": "5449000017932",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785247510477",
+      "name": "Spree Quell Classic Sparkling Wasser",
+      "category": "Drinks",
+      "barcode": "4015732009043",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785247741271",
+      "name": "Volvic Still Wasser Big Bottle",
+      "category": "Drinks",
+      "barcode": "3057640186158",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1.5l"
+    },
+    {
+      "id": "1785247784453",
+      "name": "Schweppes Original Wild Berry",
+      "category": "Drinks",
+      "barcode": "4000140700583",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785247836298",
+      "name": "Schweppes Indian Tonic Water",
+      "category": "Drinks",
+      "barcode": "4000140011528",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785247874861",
+      "name": "Schweppes American Ginger Ale",
+      "category": "Drinks",
+      "barcode": "4000140011559",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785248086460",
+      "name": "FruchtGold Natursafte Orange",
+      "category": "Drinks",
+      "barcode": "4306376077599",
+      "price": 4.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785248144268",
+      "name": "Fahner Frucht Ananas",
+      "category": "Drinks",
+      "barcode": "4019586021121",
+      "price": 4.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785248198797",
+      "name": "Fahner Frucht Apfelsaft",
+      "category": "Drinks",
+      "barcode": "4019586010026",
+      "price": 4.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1l"
+    },
+    {
+      "id": "1785248259701",
+      "name": "Fuze Tea Infused Ice Tea Pfirsich Hibiskus",
+      "category": "Drinks",
+      "barcode": "5000112642285",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "1.25l"
+    },
+    {
+      "id": "1785248772312",
+      "name": "Helles Lagerbier Hell",
+      "category": "Drinks",
+      "barcode": "4105250022003",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785249231271",
+      "name": "Bayreuther Brauhaus Hell",
+      "category": "Drinks",
+      "barcode": "40173894",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785249446719",
+      "name": "Bayreuther Hell Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "40173955",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785249511235",
+      "name": "Spaten Munchner Hell",
+      "category": "Drinks",
+      "barcode": "4072700005315",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250056981",
+      "name": "Tegernseer Hell",
+      "category": "Drinks",
+      "barcode": "4022396000026",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250296028",
+      "name": "Schneider Weisse Hefeweissbier Naturtrub",
+      "category": "Drinks",
+      "barcode": "4003669016807",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250369353",
+      "name": "Erdinger Brauhaus Helles",
+      "category": "Drinks",
+      "barcode": "4005873210088",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250403050",
+      "name": "Neulich Original",
+      "category": "Drinks",
+      "barcode": "4262506310564",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250430667",
+      "name": "Neulich Hell",
+      "category": "Drinks",
+      "barcode": "4262506310571",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250480419",
+      "name": "Spezial Brauhaus Tegernsee",
+      "category": "Drinks",
+      "barcode": "4022396000033",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250563608",
+      "name": "Sandersdorfer Bio Hell",
+      "category": "Drinks",
+      "barcode": "4011740005565",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250608810",
+      "name": "Neulich Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "4262506310748",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250672537",
+      "name": "Kloster Scheyern Kloster Gold Hell",
+      "category": "Drinks",
+      "barcode": "40179643",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250729328",
+      "name": "Schreckenskammer Kolsch",
+      "category": "Drinks",
+      "barcode": "4003227802019",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250786228",
+      "name": "Erdinger Brauhaus NaturRadler",
+      "category": "Drinks",
+      "barcode": "4005873210163",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785250828412",
+      "name": "Nordberliner Hell",
+      "category": "Drinks",
+      "barcode": "4014239010927",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785251378362",
+      "name": "Oberbrau Hell",
+      "category": "Drinks",
+      "barcode": "4019357008740",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785251419407",
+      "name": "Schneider Helles",
+      "category": "Drinks",
+      "barcode": "4003669012229",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785310897839",
+      "name": "Club Mate Original",
+      "category": "Drinks",
+      "barcode": "4029764001807",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 9,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1785322496661",
+      "name": "Zig Zag Slim Filter",
+      "category": "Cigarette / Tobacco",
+      "barcode": "3057068006984",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "120"
+    },
+    {
+      "id": "1785322601789",
+      "name": "6MM Slim Filter Gizeh",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4002604009256",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "120"
+    },
+    {
+      "id": "1785333136115",
+      "name": "6MM XL Slim Filter Gizeh",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4002604481106",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "100"
+    },
+    {
+      "id": "1785333239274",
+      "name": "6MM Slim Filter Aktivkhole Gizeh",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4002604029254",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "120"
+    },
+    {
+      "id": "1785333322717",
+      "name": "6MM Slim Filter Menthol Gizeh",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4002604344760",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "120"
+    },
+    {
+      "id": "1785759500480",
+      "name": "Gizeh White Extra Fine Rolling Papers",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42237792",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "100"
+    },
+    {
+      "id": "1785759542565",
+      "name": "Gizeh Green Fine Rolling Papers",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42227526",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "100"
+    },
+    {
+      "id": "1785759590244",
+      "name": "Gizeh Blue Special Rolling Papers",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42227519",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "100"
+    },
+    {
+      "id": "1785759622610",
+      "name": "Gizeh Orange Original Rolling Ppaers",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42227502",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "100"
+    },
+    {
+      "id": "1785759718165",
+      "name": "Muskote Small Rolling Papers",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030400200331",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "60"
+    },
+    {
+      "id": "1785759761841",
+      "name": "OCB White Double Rolling Papers",
+      "category": "Cigarette / Tobacco",
+      "barcode": "30004832",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "100"
+    },
+    {
+      "id": "1785759802664",
+      "name": "OCB Blue Double Rolling Papers",
+      "category": "Cigarette / Tobacco",
+      "barcode": "30034440",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "100"
+    },
+    {
+      "id": "1785759869146",
+      "name": "Rizia Small Rolling Papers",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030400900170",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "50"
+    },
+    {
+      "id": "1785759917531",
+      "name": "OCB Blue Single Rolling Papers",
+      "category": "Cigarette / Tobacco",
+      "barcode": "30054257",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "50"
+    },
+    {
+      "id": "1785759974087",
+      "name": "OCB Organic Hemp",
+      "category": "Cigarette / Tobacco",
+      "barcode": "30091948",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "50"
+    },
+    {
+      "id": "1785760027439",
+      "name": "Gizeh Original Orange Small Rolling Papers",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42035916",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "50"
+    },
+    {
+      "id": "1785843589301",
+      "name": "Manitou ORG no9",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4006396103789",
+      "price": 7,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "30gm"
+    },
+    {
+      "id": "1785843823267",
+      "name": "Manitou ORG no8",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4006396103819",
+      "price": 7,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "30gm"
+    },
+    {
+      "id": "1785843962897",
+      "name": "L and M Premium Tobacco",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4023500059589",
+      "price": 7.9,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "30gm"
+    },
+    {
+      "id": "1785844194586",
+      "name": "Jhon Player Special",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4030500012056",
+      "price": 6.9,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "30gm"
+    },
+    {
+      "id": "1786173916814",
+      "name": "Canuma Green Tobacco",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42477495",
+      "price": 5.9,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "30g"
+    },
+    {
+      "id": "1786173962410",
+      "name": "Canuma Blue Tobacco",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42477518",
+      "price": 5.9,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "30g"
+    },
+    {
+      "id": "1786174019199",
+      "name": "Pueblo Blue Tobacco",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42487647",
+      "price": 6.75,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "30g"
+    },
+    {
+      "id": "1786174053208",
+      "name": "Pueblo Yellow Tobacco",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42487661",
+      "price": 6.75,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "30g"
+    },
+    {
+      "id": "1786174108597",
+      "name": "Pueblo Pink Tobacco",
+      "category": "Cigarette / Tobacco",
+      "barcode": "42487845",
+      "price": 6.75,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "30g"
+    },
+    {
+      "id": "1786174276689",
+      "name": "American Spirit Orange Tobacco",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4032800056907",
+      "price": 7,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "30g"
+    },
+    {
+      "id": "1786174337274",
+      "name": "American Spirit Blue Tobacco",
+      "category": "Cigarette / Tobacco",
+      "barcode": "4032800056860",
+      "price": 6.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "30g"
+    },
+    {
+      "id": "1787767291741",
+      "name": "Wodka Gorbatschow",
+      "category": "Drinks",
+      "barcode": "4003310011458",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 5,
+      "limit": 3,
+      "unit": "100ml"
+    },
+    {
+      "id": "1788109225716",
+      "name": "ABATI REGAL PINOT GRIGIO",
+      "category": "Cigarette / Tobacco",
+      "barcode": "8033116409452",
+      "price": 10,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": ""
+    }
+  ],
+  "transactions": [
+    {
+      "id": "TX-100451-909",
+      "timestamp": "2026-07-31T19:45:00.451Z",
+      "items": [
+        {
+          "barcode": "4014807218212",
+          "name": "Stortebeker Pazifik Ale",
+          "price": 2.5,
+          "costPrice": 0,
+          "unit": "0.5l",
+          "quantity": 1,
+          "total": 2.5,
+          "costTotal": 0
+        }
+      ],
+      "total": 2.5,
+      "costTotal": 0,
+      "profitTotal": 2.5,
+      "paymentMethod": "Cash"
+    },
+    {
+      "id": "TX-571595-737",
+      "timestamp": "2026-07-29T15:39:31.595Z",
+      "items": [
+        {
+          "barcode": "5060517888510",
+          "name": "Monster Energy Juiced Edition",
+          "price": 3,
+          "costPrice": 0,
+          "unit": "500ml",
+          "quantity": 1,
+          "total": 3,
+          "costTotal": 0
+        },
+        {
+          "barcode": "4029764001807",
+          "name": "Club Mate Original",
+          "price": 2.5,
+          "costPrice": 0,
+          "unit": "0.5l",
+          "quantity": 1,
+          "total": 2.5,
+          "costTotal": 0
+        }
+      ],
+      "total": 5.5,
+      "costTotal": 0,
+      "profitTotal": 5.5,
+      "paymentMethod": "Cash"
+    },
+    {
+      "id": "TX-306052-299",
+      "timestamp": "2026-07-29T15:35:06.052Z",
+      "items": [
+        {
+          "barcode": "41005958",
+          "name": "Vio Still Wasser",
+          "price": 1.8,
+          "costPrice": 0,
+          "unit": "0.5l",
+          "quantity": 2,
+          "total": 3.6,
+          "costTotal": 0
+        }
+      ],
+      "total": 3.6,
+      "costTotal": 0,
+      "profitTotal": 3.6,
+      "paymentMethod": "Cash"
+    },
+    {
+      "id": "TX-271053-728",
+      "timestamp": "2026-07-29T15:34:31.053Z",
+      "items": [
+        {
+          "barcode": "4006298013704",
+          "name": "Tucher Original Nurnberger Rotbier Naturtrub",
+          "price": 2.5,
+          "costPrice": 0,
+          "unit": "0.5l",
+          "quantity": 1,
+          "total": 2.5,
+          "costTotal": 0
+        },
+        {
+          "barcode": "4015533022838",
+          "name": "Voelkel Rhabarber Schorle",
+          "price": 3,
+          "costPrice": 0,
+          "unit": "0.5l",
+          "quantity": 1,
+          "total": 3,
+          "costTotal": 0
+        },
+        {
+          "barcode": "4015533010262",
+          "name": "Voelkel Apfel Schorle",
+          "price": 3,
+          "costPrice": 0,
+          "unit": "0.5l",
+          "quantity": 2,
+          "total": 6,
+          "costTotal": 0
+        }
+      ],
+      "total": 11.5,
+      "costTotal": 0,
+      "profitTotal": 11.5,
+      "paymentMethod": "Cash"
+    },
+    {
+      "id": "TX-180095-875",
+      "timestamp": "2026-07-29T15:33:00.095Z",
+      "items": [
+        {
+          "barcode": "4004160005338",
+          "name": "Berliner Pilsner",
+          "price": 2,
+          "costPrice": 0,
+          "unit": "0.5l",
+          "quantity": 2,
+          "total": 4,
+          "costTotal": 0
+        }
+      ],
+      "total": 4,
+      "costTotal": 0,
+      "profitTotal": 4,
+      "paymentMethod": "Cash"
+    },
+    {
+      "id": "TX-767560-976",
+      "timestamp": "2026-07-29T15:09:27.560Z",
+      "items": [
+        {
+          "barcode": "4015533014970",
+          "name": "Voelkel BioZisch Himbeer Cassis",
+          "price": 2,
+          "costPrice": 0,
+          "unit": "0.33l",
+          "quantity": 1,
+          "total": 2,
+          "costTotal": 0
+        },
+        {
+          "barcode": "4000177032695",
+          "name": "Capri Sun (Multi Vitamin)",
+          "price": 0.8,
+          "costPrice": 0,
+          "unit": "200ml",
+          "quantity": 1,
+          "total": 0.8,
+          "costTotal": 0
+        }
+      ],
+      "total": 2.8,
+      "costTotal": 0,
+      "profitTotal": 2.8,
+      "paymentMethod": "Cash"
+    },
+    {
+      "id": "TX-165877-741",
+      "timestamp": "2026-07-29T14:59:25.877Z",
+      "items": [
+        {
+          "barcode": "5000112548068",
+          "name": "Coca Cola Original Taste ( Small Bottle)",
+          "price": 2.2,
+          "costPrice": 0,
+          "unit": "0.5l",
+          "quantity": 1,
+          "total": 2.2,
+          "costTotal": 0
+        }
+      ],
+      "total": 2.2,
+      "costTotal": 0,
+      "profitTotal": 2.2,
+      "paymentMethod": "Cash"
+    }
+  ],
+  "purchases": []
+}
