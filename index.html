@@ -1,89 +1,1135 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Späti Shop</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-        body {
-            background-color: #f5f5f5;
-            padding: 20px;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        h1 {
-            text-align: center;
-            color: #222;
-            margin-bottom: 30px;
-        }
-        .category {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        .category h2 {
-            margin-bottom: 15px;
-            color: #333;
-        }
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 15px;
-        }
-        .product {
-            border: 1px solid #ddd;
-            padding: 12px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        .product strong {
-            display: block;
-            margin-bottom: 5px;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>🛒 Späti Shop</h1>
-        <div id="shopContent"></div>
-    </div>
-
-    <script>
-        fetch("products.json")
-        .then(response => response.json())
-        .then(data => {
-            let html = "";
-            data.categories.forEach(category => {
-                html += `
-                <div class="category">
-                    <h2>${category.icon} ${category.name}</h2>
-                    <div class="product-grid">
-                `;
-                category.items.forEach(product => {
-                    html += `
-                    <div class="product"><strong>${product.name}</strong> €${product.price.toFixed(2)}</div>
-                    `;
-                });
-                html += `
-                    </div>
-                </div>
-                `;
-            });
-            document.getElementById("shopContent").innerHTML = html;
-        })
-        .catch(error => {
-            console.log("Cannot load products.json:", error);
-        });
-    </script>
-</body>
-</html>
+const inventoryBackup = {
+  "type": "spiti-pos-backup",
+  "version": 1,
+  "exportedAt": "2026-10-18T12:50:49.872Z",
+  "inventory": [
+    {
+      "id": "1784106249855",
+      "name": "Strandrauber Natur Radler (Zitrone and Keller Bier)",
+      "category": "Drinks",
+      "barcode": "4014807211206",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784106390882",
+      "name": "Strandrauber Natur Radler (Mango and Atlantik Ale)",
+      "category": "Drinks",
+      "barcode": "4014807222820",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108139552",
+      "name": "Stortebeker Bernsteinweizen",
+      "category": "Drinks",
+      "barcode": "4014807202044",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108197777",
+      "name": "Stortebeker Baltik Lager",
+      "category": "Drinks",
+      "barcode": "4014807207650",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108272509",
+      "name": "Stortebeker Keller Bier 1402",
+      "category": "Drinks",
+      "barcode": "4014807001029",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108316591",
+      "name": "Stortebeker Sommer wit",
+      "category": "Drinks",
+      "barcode": "4014807212586",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108386140",
+      "name": "Stortebeker Schwarz Bier",
+      "category": "Drinks",
+      "barcode": "4014807364025",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108458952",
+      "name": "Stortebeker Pilsener Bier",
+      "category": "Drinks",
+      "barcode": "4014807364001",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108550130",
+      "name": "Stortebeker Nordisch hell",
+      "category": "Drinks",
+      "barcode": "4014807219592",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108691050",
+      "name": "Stortebeker Atlantik Ale",
+      "category": "Drinks",
+      "barcode": "4014807204840",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108778732",
+      "name": "Stortebeker Wild Coast Ale",
+      "category": "Drinks",
+      "barcode": "4014807224060",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784108839881",
+      "name": "Stortebeker New England IPA",
+      "category": "Drinks",
+      "barcode": "4014807221403",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784109560952",
+      "name": "Stortebeker Pazifik Ale",
+      "category": "Drinks",
+      "barcode": "4014807218212",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784110702525",
+      "name": "Stortebeker Altantik Ale (Alkohol Frei)",
+      "category": "Drinks",
+      "barcode": "4014807210896",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111332761",
+      "name": "Pilsner Urquell",
+      "category": "Drinks",
+      "barcode": "8594404110110",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111433610",
+      "name": "Budweiser Budvar Original Czech Lager",
+      "category": "Drinks",
+      "barcode": "8594403110111",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111532278",
+      "name": "Rothaus Pils (Big Bottle)",
+      "category": "Drinks",
+      "barcode": "41051818",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111617237",
+      "name": "Bier Geschmack Braucht Keinen Namen",
+      "category": "Drinks",
+      "barcode": "42271406",
+      "price": 2.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111758172",
+      "name": "Schultheiss Pilsener",
+      "category": "Drinks",
+      "barcode": "4004160005093",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111828058",
+      "name": "Carlsberg Premium Lager Beer",
+      "category": "Drinks",
+      "barcode": "5740600514143",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784111906214",
+      "name": "Carlsberg Elephant Strong Beer",
+      "category": "Drinks",
+      "barcode": "5740600510008",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112039761",
+      "name": "Schofferhofer Weizen Dunkel",
+      "category": "Drinks",
+      "barcode": "4053400001944",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112127720",
+      "name": "Schofferhofer Weizen 0.0 Alkohol Frei",
+      "category": "Drinks",
+      "barcode": "4053400201597",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112182898",
+      "name": "Schofferhofer Weizen Kristall",
+      "category": "Drinks",
+      "barcode": "4053400001166",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112342464",
+      "name": "Schofferhofer Weizen Naturtrub",
+      "category": "Drinks",
+      "barcode": "4053400001159",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112418882",
+      "name": "Gosser NaturRadler",
+      "category": "Drinks",
+      "barcode": "90288104",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112490257",
+      "name": "Bitburger Premium Pils",
+      "category": "Drinks",
+      "barcode": "4102430015008",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112620023",
+      "name": "Veltins Pilsener 0.0 Alkohol Frei",
+      "category": "Drinks",
+      "barcode": "4005249002569",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112668457",
+      "name": "Veltins Pilsener",
+      "category": "Drinks",
+      "barcode": "4005249000565",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112726756",
+      "name": "Krombacher Pils",
+      "category": "Drinks",
+      "barcode": "4008287054026",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112795354",
+      "name": "Krombacher Natur Radler",
+      "category": "Drinks",
+      "barcode": "4008287940947",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112849013",
+      "name": "Krombacher Natur Radler 0.0 Alkohol Frei",
+      "category": "Drinks",
+      "barcode": "4008287956245",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112936058",
+      "name": "Krombacher 0.0 Pils Isotonisch Alkohol Frei",
+      "category": "Drinks",
+      "barcode": "4008287914368",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784112992505",
+      "name": "Tyskie Poland",
+      "category": "Drinks",
+      "barcode": "5901359062013",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113039613",
+      "name": "Zywiec Premium Beer",
+      "category": "Drinks",
+      "barcode": "5901559130000",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113133690",
+      "name": "Franziskaner Weissbier Premium Weissbier",
+      "category": "Drinks",
+      "barcode": "4072700001072",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113235744",
+      "name": "Paulaner Munchen Hefe Weissbier Naturtrub",
+      "category": "Drinks",
+      "barcode": "4066600641964",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113314076",
+      "name": "Paulaner Munchen Weissbier Kristallklar",
+      "category": "Drinks",
+      "barcode": "4066600641902",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113397310",
+      "name": "Berliner Kindl Natur Radler Grapefruit",
+      "category": "Drinks",
+      "barcode": "4053400201931",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113481777",
+      "name": "Berliner Kindl Natur Radler Zitrone",
+      "category": "Drinks",
+      "barcode": "4053400287355",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113548420",
+      "name": "Flensburger Pilsener",
+      "category": "Drinks",
+      "barcode": "41030837",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113643398",
+      "name": "Berliner Kindl Jubilaums Pilsener Premium",
+      "category": "Drinks",
+      "barcode": "4100080000931",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113708845",
+      "name": "Berliner Pilsner",
+      "category": "Drinks",
+      "barcode": "4004160005338",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113753005",
+      "name": "Berliner Natur Radler",
+      "category": "Drinks",
+      "barcode": "4053400209937",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113854416",
+      "name": "Berliner Kindl Bock Hell",
+      "category": "Drinks",
+      "barcode": "4100080000528",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113898990",
+      "name": "Berliner Kindl Bock Dunkel",
+      "category": "Drinks",
+      "barcode": "4100080000542",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784113941872",
+      "name": "Berliner Pranke",
+      "category": "Drinks",
+      "barcode": "4053400208749",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114003378",
+      "name": "Erdinger Kristall",
+      "category": "Drinks",
+      "barcode": "4002103000020",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114075315",
+      "name": "Andechs Kloster Green",
+      "category": "Drinks",
+      "barcode": "4013024000013",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114124003",
+      "name": "Andechs Kloster Red",
+      "category": "Drinks",
+      "barcode": "4013024000211",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114183586",
+      "name": "Andechs Kloster Yellow",
+      "category": "Drinks",
+      "barcode": "4013024001317",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114252094",
+      "name": "Porter Lausitzer",
+      "category": "Drinks",
+      "barcode": "4018588003302",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114310623",
+      "name": "Warsteiner Pilsener",
+      "category": "Drinks",
+      "barcode": "4000856005446",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114351648",
+      "name": "Lech Premium",
+      "category": "Drinks",
+      "barcode": "5901359162010",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114412724",
+      "name": "Jever Fun Alkoholfrei Pilsener",
+      "category": "Drinks",
+      "barcode": "4008948194016",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114466758",
+      "name": "Jever Pilsener",
+      "category": "Drinks",
+      "barcode": "4008948027000",
+      "price": 2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114521276",
+      "name": "Becks Gold",
+      "category": "Drinks",
+      "barcode": "42111719",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114591195",
+      "name": "Becks Blue Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "42021322",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114665223",
+      "name": "Becks Red Original",
+      "category": "Drinks",
+      "barcode": "41001318",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114717567",
+      "name": "Sternburg Export",
+      "category": "Drinks",
+      "barcode": "41057759",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114760786",
+      "name": "Sternburg Radler",
+      "category": "Drinks",
+      "barcode": "4105760121661",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114804044",
+      "name": "Pilsator Pilsener",
+      "category": "Drinks",
+      "barcode": "4042269121207",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784114964738",
+      "name": "Wernesgruner Pils Legende",
+      "category": "Drinks",
+      "barcode": "4015444000017",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115043623",
+      "name": "Benediktiner Weissbier Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "4052197001205",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115098416",
+      "name": "Schnieder Weisse Kristall",
+      "category": "Drinks",
+      "barcode": "4003669016500",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115180973",
+      "name": "Schneider Weisse Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "4003669016906",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115257508",
+      "name": "Honigbier Odin Trunk",
+      "category": "Drinks",
+      "barcode": "41060568",
+      "price": 1,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115323591",
+      "name": "Blumers Original Number 9 Recipe",
+      "category": "Drinks",
+      "barcode": "5411718910973",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115398570",
+      "name": "Blumers Crushed Red Berries and Lime Number 17 Recipe",
+      "category": "Drinks",
+      "barcode": "5411718910997",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115444739",
+      "name": "Blumers Pear Number 10 Recipe",
+      "category": "Drinks",
+      "barcode": "5411718911017",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784115534427",
+      "name": "Christinen Spritzig Naturliches Mineralwasser",
+      "category": "Drinks",
+      "barcode": "4042600366083",
+      "price": 1.7,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784116478644",
+      "name": "Christinen Multivitamin",
+      "category": "Drinks",
+      "barcode": "4042600366489",
+      "price": 1.7,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784116551284",
+      "name": "Astra Urtyp",
+      "category": "Drinks",
+      "barcode": "42278153",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784116694718",
+      "name": "Astra Rotlicht",
+      "category": "Drinks",
+      "barcode": "42140962",
+      "price": 2.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784116766506",
+      "name": "Grevensteiner",
+      "category": "Drinks",
+      "barcode": "4005249002019",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784116831155",
+      "name": "Heineken Can",
+      "category": "Drinks",
+      "barcode": "87120462",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784116888446",
+      "name": "Desperados Can",
+      "category": "Drinks",
+      "barcode": "3119780251889",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784117018576",
+      "name": "Berliner Can",
+      "category": "Drinks",
+      "barcode": "4053400257624",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784117105164",
+      "name": "Schultheiss Pilsener Can",
+      "category": "Drinks",
+      "barcode": "4053400257648",
+      "price": 3.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.5l"
+    },
+    {
+      "id": "1784117247174",
+      "name": "Heineken Original Small",
+      "category": "Drinks",
+      "barcode": "8712000900205",
+      "price": 1.5,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.25l"
+    },
+    {
+      "id": "1784117311928",
+      "name": "Heineken Original Medium",
+      "category": "Drinks",
+      "barcode": "8712000900663",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784117412873",
+      "name": "Heineken 0.0 Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "8712000050139",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784117459866",
+      "name": "Tiger Asian Lager",
+      "category": "Drinks",
+      "barcode": "086428260332",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784117511878",
+      "name": "Desperados Bottle",
+      "category": "Drinks",
+      "barcode": "9028800148952",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784117578532",
+      "name": "Corona Extra",
+      "category": "Drinks",
+      "barcode": "75033927",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "355ml"
+    },
+    {
+      "id": "1784119561541",
+      "name": "Corona Cera 0.0 Alkoholfrie",
+      "category": "Drinks",
+      "barcode": "5410228292876",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "355ml"
+    },
+    {
+      "id": "1784119648557",
+      "name": "Peroni Nastro Azzurro",
+      "category": "Drinks",
+      "barcode": "8008440042743",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784119733483",
+      "name": "Peroni Nastro Azzurro 0.0 Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "8594404023298",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784119805966",
+      "name": "BRLO Helles",
+      "category": "Drinks",
+      "barcode": "4260402630014",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784119882191",
+      "name": "BRLO German Ipa",
+      "category": "Drinks",
+      "barcode": "4260402631073",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784119914011",
+      "name": "BRLO Pale ale",
+      "category": "Drinks",
+      "barcode": "4260402630021",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784119984137",
+      "name": "BRLO Naked Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "4260402630588",
+      "price": 3,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784120053621",
+      "name": "Salitos Blue",
+      "category": "Drinks",
+      "barcode": "4025127096077",
+      "price": 3.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120110374",
+      "name": "Salitos Pink",
+      "category": "Drinks",
+      "barcode": "4025127085071",
+      "price": 3.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120165806",
+      "name": "Salitos Ice",
+      "category": "Drinks",
+      "barcode": "4025127016938",
+      "price": 3.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120210977",
+      "name": "Salitos Mojito",
+      "category": "Drinks",
+      "barcode": "4025127085354",
+      "price": 3.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120276356",
+      "name": "Salitos Original",
+      "category": "Drinks",
+      "barcode": "4025127014972",
+      "price": 3.2,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120385732",
+      "name": "Lammsbrau Neumarkter Bio Alkoholfrei",
+      "category": "Drinks",
+      "barcode": "4012852001650",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784120452114",
+      "name": "San Miguel Especial",
+      "category": "Drinks",
+      "barcode": "8410655000553",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "330ml"
+    },
+    {
+      "id": "1784120592282",
+      "name": "Budweiser Budvar Original Czech Lager (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "8594403410129",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784120678443",
+      "name": "Anheuser Busch Bud",
+      "category": "Drinks",
+      "barcode": "4100130022081",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "300ml"
+    },
+    {
+      "id": "1784120766335",
+      "name": "Warsteiner Pilsener",
+      "category": "Drinks",
+      "barcode": "4000856005422",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock": 10,
+      "limit": 5,
+      "unit": "0.33l"
+    },
+    {
+      "id": "1784120845200",
+      "name": "Becks Red Original (Small Bottle)",
+      "category": "Drinks",
+      "barcode": "41001301",
+      "price": 1.8,
+      "costPrice": 0,
+      "stock":
