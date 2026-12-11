@@ -4,8 +4,6 @@
 
 // 1. Configuration & Initial State Preset
 const CURRENCY = '€';
-// Built-in starting inventory (merged from owner's inventory exports).
-// New installs / cleared storage will start pre-loaded with these products.
 const DEFAULT_PRODUCTS = [
   { id: '1784106249855', name: 'Strandrauber Natur Radler (Zitrone and Keller Bier)', category: 'Drinks', barcode: '4014807211206', price: 2.5, costPrice: 0.0, stock: 10, limit: 5, unit: '0.5l' },
   { id: '1784106390882', name: 'Strandrauber Natur Radler (Mango and Atlantik Ale)', category: 'Drinks', barcode: '4014807222820', price: 2.5, costPrice: 0.0, stock: 10, limit: 5, unit: '0.5l' },
@@ -116,4 +114,4 @@ const DEFAULT_PRODUCTS = [
   { id: '1784121279326', name: 'Jever Fun Alkoholfrei (Small Bottle)', category: 'Drinks', barcode: '4008948191015', price: 1.8, costPrice: 0.0, stock: 10, limit: 5, unit: '0.33l' },
   { id: '1784121340712', name: 'Jever Pilsener (Small Bottle)', category: 'Drinks', barcode: '4008948023019', price: 1.8, costPrice: 0.0, stock: 10, limit: 5, unit: '0.33l' },
   { id: '1784121460110', name: 'Berliner Kindl Weisse Himbeere', category: 'Drinks', barcode: '4053400257372', price: 1.8, costPrice: 0.0, stock: 10, limit: 5, unit: '0.33l' },
-  { id: '1784121712590', name: 'Berliner Kindl Weisse Waldmeister', category: 'Drinks', barcode: '4053400257389', price: 1.8, costPrice: 0.0, stock: 10, limit:
+  { id: '1784121712590', name: 'Berliner Kindl Weisse Waldmeister', category: 'Drinks', barcode: '4053400257389
