@@ -50,15 +50,90 @@
             <div class="pos-card glass mt-4">
               <div class="card-header"><h3>Barcode Scanner Gun Simulator</h3><p class="text-secondary">Click a product below to simulate scanning its physical barcode label</p></div>
               <div class="category-tabs" id="pos-category-tabs"></div>
-              <div class="preset-simulator-grid" id="preset-simulator-list">
-                <!-- Products will be generated here by app.js from your backup file -->
+              <div class="preset-simulator-grid" id="preset-simulator-list"></div>
+            </div>
+          </div>
+          <div class="pos-right">
+            <div class="pos-card glass cart-card">
+              <div class="card-header"><h3>Shopping Cart</h3><button class="btn btn-ghost btn-sm" id="btn-clear-cart">Clear Cart</button></div>
+              <div class="cart-items-container" id="cart-items-list">
+                <div class="empty-cart-state">
+                  <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+                  <p class="main-text">Cart is Empty</p>
+                  <p class="sub-text">Scan a barcode or click simulation buttons to add items to the cart.</p>
+                </div>
               </div>
+              <div class="cart-summary">
+                <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">€0.00</span></div>
+                <div class="summary-row"><span>Taxes (Included)</span><span>€0.00</span></div>
+                <div class="summary-row total-row"><span>Total Amount</span><span id="cart-total">€0.00</span></div>
+              </div>
+              <div class="payment-selector">
+                <span class="payment-label">Payment Ledger Method:</span>
+                <div class="payment-pills">
+                  <button class="payment-pill active" id="pill-cash"><input type="radio" name="payment_method" value="Cash" checked><span>Cash</span></button>
+                  <button class="payment-pill" id="pill-card"><input type="radio" name="payment_method" value="Card"><span>Card</span></button>
+                </div>
+              </div>
+              <button class="btn btn-success btn-full" id="btn-checkout" disabled>Complete Ledger Checkout</button>
             </div>
           </div>
         </div>
       </section>
+      <section id="view-inventory" class="content-view">
+        <div class="pos-card glass">
+          <div class="card-header" style="flex-wrap: wrap; gap: 16px;">
+            <div class="filter-group" style="flex: 1; min-width: 250px;"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="text" id="inventory-search-input" placeholder="Search by name, category, or barcode..." style="width: 100%; padding-left: 40px;"></div>
+            <select id="inventory-filter-category" class="filter-select"><option value="all">Filter Category</option></select>
+            <select id="inventory-filter-stock" class="filter-select"><option value="all">Filter Stock</option><option value="normal">Normal</option><option value="low">Low Stock</option><option value="out">Out of Stock</option></select>
+            <button class="btn btn-primary" id="btn-add-product" style="gap: 8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>Add New Product</button>
+          </div>
+          <div class="table-container"><table class="data-table"><thead><tr><th>Product Name</th><th>Barcode</th><th>Category</th><th class="text-center">Current Stock</th><th class="text-right">Sale Price</th><th class="text-right">Cost Price</th><th class="text-right">Actions</th></tr></thead><tbody id="inventory-items-tbody"></tbody></table></div>
+        </div>
+      </section>
+      <section id="view-transactions" class="content-view">
+        <div class="pos-card glass">
+          <div class="card-header" style="flex-wrap: wrap; gap: 16px;">
+            <div class="filter-group" style="flex: 1; min-width: 250px;"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="text" id="transactions-search-input" placeholder="Search by Transaction ID, product name..." style="width: 100%; padding-left: 40px;"></div>
+            <select id="transactions-filter-method" class="filter-select"><option value="all">Filter Payment Method</option><option value="Cash">Cash</option><option value="Card">Card</option></select>
+            <button class="btn btn-danger" id="btn-reset-history">Reset Transaction History</button>
+          </div>
+          <div style="padding: 0 24px 12px 24px; border-bottom: 1px solid var(--border-glass);"><h3 style="font-size: 1.1rem; margin-bottom: 4px;">Transaction History Ledger</h3><p class="text-secondary" style="font-size: 0.85rem;">Historical records of completed checkout transactions</p></div>
+          <div style="padding: 12px 24px; border-bottom: 1px solid var(--border-glass); display: flex; justify-content: flex-end;"><span class="badge badge-outline" id="total-tx-ledger-badge">0 Records</span></div>
+          <div class="table-container"><table class="data-table"><thead><tr><th>Tx ID</th><th>Date & Time</th><th>Items Purchased</th><th class="text-center">Method</th><th class="text-right">Total Amount</th></tr></thead><tbody id="transactions-list-tbody"></tbody></table></div>
+        </div>
+      </section>
+      <section id="view-finance" class="content-view">
+        <div class="finance-header-tabs"><button class="period-tab active" data-period="day">Daily</button><button class="period-tab" data-period="month">Monthly</button><button class="period-tab" data-period="year">Yearly</button></div>
+        <div class="stats-grid">
+          <div class="stat-card glass"><div class="stat-icon" style="background: rgba(255, 171, 0, 0.1); color: #ffab00;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div><div class="stat-info"><span class="stat-label">Total Invested (Stock)</span><h2 class="stat-value" id="finance-stat-invested">€0.00</h2><p class="stat-subtext">Money spent buying stock</p></div></div>
+          <div class="stat-card glass"><div class="stat-icon" style="background: rgba(0, 230, 118, 0.1); color: #00e676;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div><div class="stat-info"><span class="stat-label">Total Revenue (Sales)</span><h2 class="stat-value" id="finance-stat-revenue">€0.00</h2><p class="stat-subtext">Money made selling stock</p></div></div>
+          <div class="stat-card glass"><div class="stat-icon" style="background: rgba(41, 121, 255, 0.1); color: #2979ff;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div><div class="stat-info"><span class="stat-label">Total Profit</span><h2 class="stat-value" id="finance-stat-profit">€0.00</h2><p class="stat-subtext">Revenue minus stock cost</p></div></div>
+          <div class="stat-card glass"><div class="stat-icon" style="background: rgba(213, 0, 249, 0.1); color: #d500f9;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg></div><div class="stat-info"><span class="stat-label">Profit Margin</span><h2 class="stat-value" id="finance-stat-margin">0%</h2><p class="stat-subtext">Profit as % of revenue</p></div></div>
+        </div>
+        <div class="pos-card glass" style="margin-top: 24px;">
+          <div class="card-header" style="justify-content: space-between;"><h3>Profit Breakdown</h3><button class="btn btn-primary" id="btn-export-finance-csv" style="gap: 8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Export CSV (Excel)</button></div>
+          <div class="table-container"><table class="data-table"><thead><tr><th id="finance-breakdown-header-label">Period</th><th class="text-right">Invested</th><th class="text-right">Revenue</th><th class="text-right">Profit</th><th class="text-right">Margin</th></tr></thead><tbody id="finance-breakdown-tbody"></tbody></table></div>
+        </div>
+        <div class="pos-card glass" style="margin-top: 24px;">
+          <div class="card-header"><h3>Backup & Restore Data</h3></div>
+          <div style="padding: 0 24px 24px 24px;"><p class="text-secondary" style="margin-bottom: 16px; font-size: 0.9rem;">Save a copy of all your data to this device so it's never lost, even if the app is reset or reinstalled.</p></div>
+          <div class="card-header" style="border-top: 1px solid var(--border-glass); gap: 12px;"><button class="btn btn-secondary" id="btn-export-backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px; margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Download Full Backup</button><button class="btn btn-secondary" id="btn-import-backup" style="gap: 8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>Restore From Backup</button><input type="file" id="import-backup-file-input" style="display: none;" accept=".json"></div>
+          <div style="padding: 24px;"><p class="text-secondary" style="font-size: 0.85rem;">The backup is a plain file saved to your device's Downloads folder - keep a copy on a USB stick, cloud drive, or by emailing it to yourself for extra safety.</p></div>
+        </div>
+        <div class="pos-card glass" style="margin-top: 24px;">
+          <div class="card-header"><h3>Export to Excel (CSV)</h3></div>
+          <div style="padding: 0 24px 24px 24px;"><p class="text-secondary" style="margin-bottom: 16px; font-size: 0.9rem;">Download your inventory or transaction history as a spreadsheet file, any time you want. These open directly in Excel, Numbers, or Google Sheets.</p></div>
+          <div class="card-header" style="border-top: 1px solid var(--border-glass); gap: 12px;"><button class="btn btn-secondary" id="btn-export-inventory-csv">Export Inventory (Excel)</button><button class="btn btn-secondary" id="btn-export-transactions-csv">Export Transactions (Excel)</button></div>
+          <div style="padding: 24px;"><p class="text-secondary" style="font-size: 0.85rem;">"Export Inventory" saves every product, barcode, and price you've entered - send this file back to Claude any time and it can be turned into the app's new built-in default catalog. "Export Transactions" saves every individual sale with its date, items, and profit.</p></div>
+        </div>
+      </section>
     </main>
   </div>
+  <div id="product-modal" class="modal-overlay"><div class="modal-content glass"><div class="modal-header"><h2 id="modal-title">Add New Product</h2><button class="close-btn" id="modal-btn-close">&times;</button></div><form id="product-form"><input type="hidden" id="edit-product-id"><div class="form-group"><label>Product Name *</label><input type="text" id="prod-name" class="form-control" placeholder="e.g. Asahi Super Dry" required></div><div class="form-group"><label>Category *</label><select id="prod-category" class="form-control" required></select></div><div class="form-row"><div class="form-group"><label>Unit</label><input type="text" id="prod-unit" class="form-control" placeholder="e.g. 0,3L"></div><div class="form-group"><label>Barcode *</label><div style="display: flex; gap: 8px;"><input type="text" id="prod-barcode" class="form-control" placeholder="e.g. 5449000000996" required><button type="button" class="btn btn-primary" id="btn-generate-barcode" style="padding: 0 12px; white-space: nowrap;">Generate</button></div><p class="help-text">Enter exact physical barcode numbers, or click generate.</p></div></div><div class="form-row"><div class="form-group"><label>Sale Price (€) *</label><input type="number" step="0.01" min="0" id="prod-price" class="form-control" placeholder="0.00" required></div><div class="form-group"><label>Cost Price (€) <span style="font-size:0.8rem; font-weight:normal; color:var(--text-secondary);">what you paid per unit</span></label><input type="number" step="0.01" min="0" id="prod-cost-price" class="form-control" placeholder="0.00"></div></div><div class="form-row"><div class="form-group"><label>Current Stock *</label><input type="number" min="0" id="prod-stock" class="form-control" placeholder="0" required><p class="help-text">For new products, this initial stock is logged as an investment. To add stock to an existing product, use the "Restock" button in the inventory table instead - it tracks the purchase properly.</p></div><div class="form-group"><label>Low Stock Alert Level *</label><input type="number" min="0" id="prod-limit" class="form-control" placeholder="5" required></div></div><div class="modal-footer"><button type="button" class="btn btn-secondary" id="modal-btn-cancel">Cancel</button><button type="submit" class="btn btn-success" id="modal-btn-save">Save Product</button></div></form></div></div>
+  <div id="checkout-success-modal" class="modal-overlay"><div class="modal-content glass success-modal"><div class="modal-header" style="border: none;"><h2>Checkout Successful</h2><button class="close-btn" id="btn-success-close">&times;</button></div><div class="success-icon-container"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></div><p class="success-message">Payment Received</p><div class="receipt-details" id="receipt-details"></div><button class="btn btn-primary btn-full" id="btn-success-new-sale">New Register Scan</button></div></div>
+  <div id="restock-modal" class="modal-overlay"><div class="modal-content glass"><div class="modal-header"><h2>Restock Product</h2><button class="close-btn" id="restock-modal-btn-close">&times;</button></div><form id="restock-form"><input type="hidden" id="restock-product-id"><div class="form-group"><label>Product</label><div class="form-control-static" id="restock-product-name">-</div></div><div class="form-row"><div class="form-group"><label>Quantity Purchased *</label><input type="number" min="1" id="restock-qty" class="form-control" placeholder="e.g. 24" required></div><div class="form-group"><label>Cost Per Unit (€) *</label><input type="number" step="0.01" min="0" id="restock-cost-per-unit" class="form-control" placeholder="0.00" required></div></div><div class="form-group"><label>Total Investment</label><div class="form-control-static" id="restock-total-cost">€0.00</div><p class="help-text">This will add the quantity to current stock and record it as money invested in stock, so it shows up in the Finance tab.</p></div><div class="modal-footer"><button type="button" class="btn btn-secondary" id="restock-modal-btn-cancel">Cancel</button><button type="submit" class="btn btn-primary">Confirm Restock</button></div></form></div></div>
+  <div id="toast-container" class="toast-container"></div>
   <script src="app.js"></script>
 </body>
 </html>
