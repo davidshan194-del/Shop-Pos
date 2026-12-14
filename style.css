@@ -4,8 +4,8 @@
 
 /* 1. Global Reset & Variables */
 :root {
-  --bg-primary: #080c14;
-  --bg-secondary: #0f1524;
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
   --bg-tertiary: #161f33;
   --surface-glass: rgba(15, 23, 42, 0.45);
   --border-glass: rgba(255, 255, 255, 0.07);
@@ -15,10 +15,10 @@
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
   
-  --color-accent: #00f2fe; /* Neon Cyan */
-  --color-accent-glow: rgba(0, 242, 254, 0.35);
-  --color-primary: #4facfe; /* Soft Purple-Blue */
-  --color-primary-glow: rgba(79, 172, 254, 0.25);
+  --color-accent: #ffcc00; /* Bright Yellow */
+  --color-accent-glow: rgba(255, 204, 0, 0.35);
+  --color-primary: #ffaa00; /* Deep Gold */
+  --color-primary-glow: rgba(255, 170, 0, 0.25);
   
   --color-success: #10b981;
   --color-success-glow: rgba(16, 185, 129, 0.2);
